@@ -12,6 +12,7 @@ To be honest, it might be my lack of experience, but it just seems like an odd d
 
 <a><img style="margin: 10px 80px 0px 20px;" src="https://lh3.googleusercontent.com/bnZxt6tdyYiS_e7CxTlX1m5Cmf_v6Nn918x9dx7b3cLAkEqQWJ2M0o_irTF9Fr65CLGoXU7Vs8jx4TbYTpD-ipCySLsESfylqTmadlH6FVeFdTcEo7yUqOsQrkqiJwXZmn8mJsdc=w2400" alt="Godot Match 3 game layout" width="335" height="495" align='right'/></a>
 
+<div align="left"><br />
 <table>
   <tr>
     <td style="text-align:center"><b>Width</b></td>
@@ -59,7 +60,7 @@ To be honest, it might be my lack of experience, but it just seems like an odd d
     <td style="text-align:right">800 px</td>
   </tr>
 </table>
-
+</div>
 
 ## Editor settings (optional)
 
