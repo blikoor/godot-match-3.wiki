@@ -2,65 +2,20 @@
 
 # Part-1: Setup
 
-<a><img style="margin: 20px 20px 40px 20px;" src="https://lh3.googleusercontent.com/2DXRlXtQPuKB9V2eeQkR_-SkKI9HoacNzdSgud62M6RIPYKeWJ24y0PCRT0bnWh9O7zmUx3vUnbHjuPSiurDo8wERY98dEcBqOQ7zHzyt1IZeJdIUdx-Fax7-y6e6pyCneVkwhWw=w2400" alt="Godot Match 3 game layout" width="264" height="451" align='left'/></a>
+<div style="display: block;"><a><img src="https://lh3.googleusercontent.com/2DXRlXtQPuKB9V2eeQkR_-SkKI9HoacNzdSgud62M6RIPYKeWJ24y0PCRT0bnWh9O7zmUx3vUnbHjuPSiurDo8wERY98dEcBqOQ7zHzyt1IZeJdIUdx-Fax7-y6e6pyCneVkwhWw=w2400" alt="Game layout" style="width:317px; height:541px; margin:10px 30px 0px 10px; float:right"/></a>
+
+Now, almost two years after Mr. Taft started his tutorial series, it is self evident that the roadmap changed significantly along the way. I've taken the liberty to update the sketch used in the initial planning phase, to reflect development later in the series.
+
+<a><img src="https://lh3.googleusercontent.com/eNVfs3s0rZJZzcJSNOztbe6Da-J7d0BcL7gxlhCGa2OMFD_cLeM9dvQ7fuDiRwn5mppbdD2t7mVFom7oJP2B881UNKEPV6XOhBMXnMNHIlgX7m1L508QVSCbb9ixk8cEnhRO5CjP=w2400" alt="specification" style="width:332px; height:408px; margin:10px 10px 0px 0px; float:left"/></a><div style="clear: both;"></div>
+</div>
+
+## Methodology
 
 The default game design methodology to deal with the numerous screen sizes of different devices, is to make use of a principle called *content scaling* — using a *logical resolution*, *smart asset selection*, *Letterbox scaling* and *Nine-patch scaling*. The standard for mobile game development have long been to use a resolution of 480x320 (3:2) for that purpose.
 
 However, trends show that the industry have been moving towards 16:9 since 2008. It is the most promising common aspect ratio among the latest mobile platforms and devices. Popular resolutions associated with this aspect ratio include: 1280×720, 1366×768, 1600×900, 1920×1080, 2560×1440, 3840×2160, 5120×2880, 7680×4320.
 
-To be honest, it might be my lack of experience, but it just seems like an odd design choice to select a custom or otherwise unpopular resolution for the project. But for the sake of simplicity, we'll keep to the proposed resolution of 576x1024. Now, almost two years after Mr. Taft started his tutorial series, it is self evident that the roadmap changed significantly along the way. I've taken the liberty to update the sketch used in the initial planning phase, to reflect development later in the series.
-
-<a><img style="margin: 10px 80px 0px 20px;" src="https://lh3.googleusercontent.com/bnZxt6tdyYiS_e7CxTlX1m5Cmf_v6Nn918x9dx7b3cLAkEqQWJ2M0o_irTF9Fr65CLGoXU7Vs8jx4TbYTpD-ipCySLsESfylqTmadlH6FVeFdTcEo7yUqOsQrkqiJwXZmn8mJsdc=w2400" alt="Godot Match 3 game layout" width="335" height="495" align='right'/></a>
-
-<div align="left"><br />
-<table>
-  <tr>
-    <td style="text-align:center"><b>Width</b></td>
-    <td style="text-align:right">9 x 64 px = 576 px</td>
-
-  </tr>
-  <tr>
-  <td style="text-align:center"><b>Height</b></td>
-  <td style="text-align:right">16 x 64 px = 1024 px</td>
-  </tr>
-  <tr>
-    <td style="text-align:center"><b>Logical resolution</b></td>
-    <td style="text-align:right">576 x 1024</td>
-  </tr>
-  <tr>
-    <td style="text-align:center"><b>Aspect ratio</b></td>
-    <td style="text-align:right">9:16</td>
-  </tr>
-  <tr>
-    <td style="text-align:center"><b>Grid</b></td>
-    <td style="text-align:right">10 rows, 8 columns</td>
-  </tr>
-  <tr>
-    <td style="text-align:center"><b>Tiles</b></td>
-    <td style="text-align:right">64 x 64</td>
-  </tr>
-  <tr>
-    <td style="text-align:center"><b>Top UI</b></td>
-    <td style="text-align:right">576 x 192</td>
-  </tr>
-  <tr>
-    <td style="text-align:center"><b>Bottom UI</b></td>
-    <td style="text-align:right">576 x 96</td>
-  </tr>
-  <tr>
-    <td style="text-align:center"><b>Buttons</b></td>
-    <td style="text-align:right">96 x 96</td>
-  </tr>
-  <tr>
-    <td style="text-align:center"><b>X-start position</b></td>
-    <td style="text-align:right">64 px</td>
-  </tr>
-  <tr>
-    <td style="text-align:center"><b>Y-start position</b></td>
-    <td style="text-align:right">800 px</td>
-  </tr>
-</table>
-</div>
+To be honest, it might be my lack of experience, but it just seems like an odd design choice to select a custom or otherwise unpopular resolution for the project. But for the sake of simplicity, we'll keep to the proposed resolution of 576x1024.
 
 ## Editor settings (optional)
 
@@ -150,6 +105,19 @@ __Interface.tscn__
 
 14. Make an instance of the various scenes that form part of the interface, drag & drop 'ScoreBar.tscn', 'GoalBar.tscn', 'Counter.tscn', 'Polygon.tscn'' into the *scene tree*. Set the *anchor* for each node in the layout menu, 'ScoreBar': *Top Left*, 'Counter': *Center Top*, 'GoalBar': *Top right*, 'Polygon': *Center Bottom*
 
+### Summary
+
+[__Node__](https://docs.godotengine.org/en/stable/classes/class_node.html)<br />
+Nodes are Godot’s building blocks. They can be assigned as the child of another node, resulting in a tree arrangement. A tree of nodes is called a scene.
+
+[__Node2D__](https://docs.godotengine.org/en/stable/classes/class_node2d.html)<br />
+A 2D game object, with a transform (position, rotation, and scale). All 2D nodes, including physics objects and sprites, inherit from Node2D. Use Node2D as a parent node to move, scale and rotate children in a 2D project. Also gives control of the node’s render order.
+
+[__TextureRect__](https://docs.godotengine.org/en/stable/classes/class_texturerect.html)<br />
+Used to draw icons and sprites in a user interface. The texture’s placement can be controlled with the stretch_mode property. It can scale, tile, or stay centered inside its bounding rectangle.
+
+[__NinePatchRect__](https://docs.godotengine.org/en/stable/classes/class_ninepatchrect.html)<br />
+Scalable texture-based frame that tiles the texture’s centers and sides, but keeps the corners’ original size. Perfect for panels and dialog boxes.
 
 ### Terminology
 
