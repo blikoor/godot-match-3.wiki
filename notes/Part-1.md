@@ -66,44 +66,42 @@ Select *Project* > *Project Settings...* from the menu to change these settings 
 1. Although using a sprite sheet is overkill, the educational value can't be under estimated and the performance value undeniable. Use *Krita* to divide 'top UI v 2.png' into separate sprites, named 'bar.png' and 'counter.png'.
 
 2. The bottom UI was designed with a height of 96 instead of 92 pixels. This minor disparity is not a big deal, assuming its just a small oversight, we might as well fix it. Use *Krita* to edit 'bottom UI v 2.png', correct the dimensions and export as 'polygon.png'.
-
+---
 3. Use *TexturePacker* to make a sprite sheet for the game UI, using *PNG-8* texture format, reducing the sprite sheet file size by 46% (11KB to 5KB). Combine 'bar.png', 'counter.png', 'polygon.png' and publish the sprite sheet named 'game UI.png' and the data file named 'game UI.tpsheet'.
 
-4. Use *TexturePacker* to make a sprite sheet for the tiles, using *PNG-8* texture format, reducing the sprite sheet file size by 52% (19KB to 9KB). Combine 'Blue Piece.png', 'Green Piece.png', 'Light Green Piece.png', 'Orange Piece.png', 'Pink Piece.png', 'Yellow Piece.png' and publish the sprite sheet named 'tiles.png' and the data file named 'tiles.tpsheet'.
+4. Make a new folder in the *FileSystem dock* and name it 'Interface'. Copy 'game UI.png' and 'game UI.tpsheet' into the 'Interface' folder.
 
-5. Make a new folder in the *FileSystem dock* and name it 'assets' instead of 'art'. Copy 'tiles.png' and 'tiles.tpsheet' and 'background 2.png' into the 'assets' folder.
-
-6. Make a new folder in the *FileSystem dock* and name it 'Interface'. Copy 'game UI.png' and 'game UI.tpsheet' into the 'Interface' folder.
-
+5. Make a new folder in the *FileSystem dock* and name it 'assets' instead of 'art'. Copy 'background 2.png' into the 'assets' folder.
+---
 __~game_window.tscn~ ➨ Game.tscn__
 
-7. Make a new node, use the base *Node* as the root of this scene, instead of a *Node2D* and simply name it 'Game'. We don't require position, rotation, scale and z-index for this node. Saved the scene as 'Game.tscn' in the *project root*.
+6. Make a new node, use the base *Node* as the root of this scene, instead of a *Node2D* and simply name it 'Game'. We don't require position, rotation, scale and z-index for this node. Saved the scene as 'Game.tscn' in the *project root*.
 
-8. Make a *Control node* and name it 'Interface'. Modify the node's anchors to *Full Rect* in the *layout menu*. Save the node as a separate scene in the 'Interface' folder (right-click, select *Save Branch as Scene*).
-
+7. Make a *Control node* and name it 'Interface'. Modify the node's anchors to *Full Rect* in the *layout menu*. Save the node as a separate scene in the 'Interface' folder (right-click, select *Save Branch as Scene*).
+---
 __Bars.tscn__
 
-9. Make a new scene. Add a *NinePatchRect* node, name it  'Bars'. Drag & drop 'bar.tres' ('Interface/game UI.sprites' folder) in the texture of the node. Set the *Patch Margin* left: 35, Top: 35, Right: 35, Bottom: 61. Set the *Rect/ Min Size* x: 192, y: 128. Save the scene as 'Bars.tscn' in the 'Interface/Bars' folder.
-
+8. Make a new scene. Add a *NinePatchRect* node, name it  'Bars'. Drag & drop 'bar.tres' ('Interface/game UI.sprites' folder) in the texture of the node. Set the *Patch Margin* left: 35, Top: 35, Right: 35, Bottom: 61. Set the *Rect/ Min Size* x: 192, y: 128. Save the scene as 'Bars.tscn' in the 'Interface/Bars' folder.
+---
 __ScoreBar.tscn__
 
-10. Make a new *inherited scene*, select 'Bars.tscn' as the *base scene*. Rename the *NinePatchRect* node to 'ScoreBar'. There is no other immediate changes, just save the scene as 'ScoreBar.tscn'.
-
+9. Make a new *inherited scene*, select 'Bars.tscn' as the *base scene*. Rename the *NinePatchRect* node to 'ScoreBar'. There is no other immediate changes, just save the scene as 'ScoreBar.tscn'.
+---
 __GoalBar.tscn__
 
-11. Make a new *inherited scene*, select 'Bars.tscn' as the *base scene*. Rename the *NinePatchRect* node to 'GoalBar'. There is no other immediate changes, just save the scene as 'GoalBar.tscn'.
-
+10. Make a new *inherited scene*, select 'Bars.tscn' as the *base scene*. Rename the *NinePatchRect* node to 'GoalBar'. There is no other immediate changes, just save the scene as 'GoalBar.tscn'.
+---
 __Counter.tscn__
 
-12. Make a new scene. Add a *NinePatchRect* node, name it 'Counter'. Drag & drop 'counter.tres' ('Interface/game UI.sprites' folder) in the texture of the node. Set the *Patch Margin* left: 57, Top: 57, Right: 57, Bottom: 90. Set the *Rect/ Min Size* x: 192, y: 192. Save the scene as 'Counter.tscn' in the 'Interface/Counter' folder.
-
+11. Make a new scene. Add a *NinePatchRect* node, name it 'Counter'. Drag & drop 'counter.tres' ('Interface/game UI.sprites' folder) in the texture of the node. Set the *Patch Margin* left: 57, Top: 57, Right: 57, Bottom: 90. Set the *Rect/ Min Size* x: 192, y: 192. Save the scene as 'Counter.tscn' in the 'Interface/Counter' folder.
+---
 __Polygon.tscn__
 
- 13. Make a new scene. Add a *NinePatchRect* node, name it 'Polygon'. Drag & drop 'polygon.tres' ('Interface/game UI.sprites' folder) in the texture of the node. Set the *Patch Margin* left: 26, Top: 26, Right: 26, Bottom: 35. Set the *Rect/ Min Size* x: 576, y: 96. Save the scene as 'Polygon.tscn' in the 'Interface' folder.
-
+ 12. Make a new scene. Add a *NinePatchRect* node, name it 'Polygon'. Drag & drop 'polygon.tres' ('Interface/game UI.sprites' folder) in the texture of the node. Set the *Patch Margin* left: 26, Top: 26, Right: 26, Bottom: 35. Set the *Rect/ Min Size* x: 576, y: 96. Save the scene as 'Polygon.tscn' in the 'Interface' folder.
+---
 __Interface.tscn__
 
-14. Make an instance of the various scenes that form part of the interface, drag & drop 'ScoreBar.tscn', 'GoalBar.tscn', 'Counter.tscn', 'Polygon.tscn'' into the *scene tree*. Set the *anchor* for each node in the layout menu, 'ScoreBar': *Top Left*, 'Counter': *Center Top*, 'GoalBar': *Top right*, 'Polygon': *Center Bottom*
+13. Make an instance of the various scenes that form part of the interface, drag & drop 'ScoreBar.tscn', 'GoalBar.tscn', 'Counter.tscn', 'Polygon.tscn'' into the *scene tree*. Set the *anchor* for each node in the layout menu, 'ScoreBar': *Top Left*, 'Counter': *Center Top*, 'GoalBar': *Top right*, 'Polygon': *Center Bottom*
 
 ### Summary
 
@@ -118,6 +116,7 @@ Used to draw icons and sprites in a user interface. The texture’s placement ca
 
 [__NinePatchRect__](https://docs.godotengine.org/en/stable/classes/class_ninepatchrect.html)<br />
 Scalable texture-based frame that tiles the texture’s centers and sides, but keeps the corners’ original size. Perfect for panels and dialog boxes.
+
 
 ### Terminology
 
@@ -139,6 +138,9 @@ Scalable texture-based frame that tiles the texture’s centers and sides, but k
 
 - __Nine-patch scalable graphics__ are simply PNG graphics that have patches, or regions of the image, defined to scale and stretch in the appropriate areas instead of scaling the entire image as one unit. Generally, the centre patch is transparent or solid, with parts of the edges set to remain fixed, other edge parts set to stretch, and the corners set to remain fixed. This technique is very useful for creating UI components like buttons, panels, containers, etc.
 
+- __Inheritance__
+In object oriented programming (OOP), inheritance is a powerful tool. Basically, you have a parent and children, which inherit some features from the parent. In addition, a child can also have unique features that are not shared with its parent.
+
 #### More information
 
 - [Create a Create a Game Interface From Scratch in Godot 3 (tutorial)](https://www.youtube.com/watch?v=y1E_y9AIqow)
@@ -148,3 +150,6 @@ Scalable texture-based frame that tiles the texture’s centers and sides, but k
 - [How to create mobile games for different screen sizes and resolutions](https://felgo.com/doc/felgo-different-screen-sizes/)
 - [Screen compatibility overview](http://developer.android.com/guide/practices/screens_support.html)
 - [What is PNG](http://www.patrickhansen.com/2011/02/04/png-8-24-32-what/)
+- [Godot Inheritance of Scenes & Scripts](https://www.gotut.net/godot-inheritance/)
+- [Classes in GDscript](https://www.javatpoint.com/godot-classes-in-gdscript)
+- [Inheritance class tree](https://godot-doc-en-espanol.readthedocs.io/es/latest/reference/inheritance_class_tree.html)
