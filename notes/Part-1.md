@@ -69,7 +69,7 @@ Select *Project* > *Project Settings...* from the menu to change these settings 
 ---
 3. Use *TexturePacker* to make a sprite sheet for the game UI, using *PNG-8* texture format, reducing the sprite sheet file size by 46% (11KB to 5KB). Combine 'bar.png', 'counter.png', 'polygon.png' and publish the sprite sheet named 'game UI.png' and the data file named 'game UI.tpsheet'.
 
-4. Make a new folder in the *FileSystem dock* and name it 'Interface'. Copy 'game UI.png' and 'game UI.tpsheet' into the 'Interface' folder.
+4. Make a new folder in the *FileSystem dock* and name it 'Interface'. Copy 'game UI.png' and 'game UI.tpsheet' into the 'res://Interface/' folder.
 
 5. Make a new folder in the *FileSystem dock* and name it 'assets' instead of 'art'. Copy 'background 2.png' into the 'assets' folder.
 ---
@@ -81,7 +81,7 @@ __~game_window.tscn~ ➨ Game.tscn__
 ---
 __Bars.tscn__
 
-8. Make a new scene. Add a *NinePatchRect* node, name it  'Bars'. Drag & drop 'bar.tres' ('Interface/game UI.sprites' folder) in the texture of the node. Set the *Patch Margin* left: 35, Top: 35, Right: 35, Bottom: 61. Set the *Rect/ Min Size* x: 192, y: 128. Save the scene as 'Bars.tscn' in the 'Interface/Bars' folder.
+8. Make a new scene. Add a *NinePatchRect* node, name it  'Bars'. Drag & drop 'bar.tres' ('res://Interface/game UI.sprites' folder) in the texture of the node. Set the *Patch Margin* left: 35, Top: 35, Right: 35, Bottom: 61. Set the *Rect/ Min Size* x: 192, y: 128. Save the scene as 'Bars.tscn' in the 'Interface/Bars' folder.
 ---
 __ScoreBar.tscn__
 
@@ -93,17 +93,17 @@ __GoalBar.tscn__
 ---
 __Counter.tscn__
 
-11. Make a new scene. Add a *NinePatchRect* node, name it 'Counter'. Drag & drop 'counter.tres' ('Interface/game UI.sprites' folder) in the texture of the node. Set the *Patch Margin* left: 57, Top: 57, Right: 57, Bottom: 90. Set the *Rect/ Min Size* x: 192, y: 192. Save the scene as 'Counter.tscn' in the 'Interface/Counter' folder.
+11. Make a new scene. Add a *NinePatchRect* node, name it 'Counter'. Drag & drop 'counter.tres' ('res://Interface/game UI.sprites' folder) in the texture of the node. Set the *Patch Margin* left: 57, Top: 57, Right: 57, Bottom: 90. Set the *Rect/ Min Size* x: 192, y: 192. Save the scene as 'Counter.tscn' in the 'Interface/Counter' folder.
 ---
 __Polygon.tscn__
 
- 12. Make a new scene. Add a *NinePatchRect* node, name it 'Polygon'. Drag & drop 'polygon.tres' ('Interface/game UI.sprites' folder) in the texture of the node. Set the *Patch Margin* left: 26, Top: 26, Right: 26, Bottom: 35. Set the *Rect/ Min Size* x: 576, y: 96. Save the scene as 'Polygon.tscn' in the 'Interface' folder.
+ 12. Make a new scene. Add a *NinePatchRect* node, name it 'Polygon'. Drag & drop 'polygon.tres' ('res://Interface/game UI.sprites' folder) in the texture of the node. Set the *Patch Margin* left: 26, Top: 26, Right: 26, Bottom: 35. Set the *Rect/ Min Size* x: 576, y: 96. Save the scene as 'Polygon.tscn' in the 'Interface' folder.
 ---
 __Interface.tscn__
 
 13. Make an instance of the various scenes that form part of the interface, drag & drop 'ScoreBar.tscn', 'GoalBar.tscn', 'Counter.tscn', 'Polygon.tscn'' into the *scene tree*. Set the *anchor* for each node in the layout menu, 'ScoreBar': *Top Left*, 'Counter': *Center Top*, 'GoalBar': *Top right*, 'Polygon': *Center Bottom*
 
-### Summary
+## Summary
 
 [__Node__](https://docs.godotengine.org/en/stable/classes/class_node.html)<br />
 Nodes are Godot’s building blocks. They can be assigned as the child of another node, resulting in a tree arrangement. A tree of nodes is called a scene.
