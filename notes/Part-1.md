@@ -63,6 +63,7 @@ Select *Project* > *Project Settings...* from the menu to change these settings 
 - [x] Add *ui_touch* — Device 0, Left Button
 
 ## Deviations
+
 1. Although using a sprite sheet is overkill, the educational value can't be under estimated and the performance value undeniable. Use *Krita* to divide 'top UI v 2.png' into separate sprites, named 'bar.png' and 'counter.png'.
 
 2. The bottom UI was designed with a height of 96 instead of 92 pixels. This minor disparity is not a big deal, assuming its just a small oversight, we might as well fix it. Use *Krita* to edit 'bottom UI v 2.png', correct the dimensions and export as 'polygon.png'.
@@ -74,33 +75,26 @@ Select *Project* > *Project Settings...* from the menu to change these settings 
 5. Make a new folder in the *FileSystem dock* and name it 'assets' instead of 'art'. Copy 'background 2.png' into the 'assets' folder.
 ---
 __~game_window.tscn~ ➨ Game.tscn__
-
 6. Make a new node, use the base *Node* as the root of this scene, instead of a *Node2D* and simply name it 'Game'. We don't require position, rotation, scale and z-index for this node. Saved the scene as 'Game.tscn' in the *project root*.
 
 7. Make a *Control node* and name it 'Interface'. Modify the node's anchors to *Full Rect* in the *layout menu*. Save the node as a separate scene in the 'Interface' folder (right-click, select *Save Branch as Scene*).
 ---
 __Bars.tscn__
-
 8. Make a new scene. Add a *NinePatchRect* node, name it  'Bars'. Drag & drop 'bar.tres' ('res://Interface/game UI.sprites' folder) in the texture of the node. Set the *Patch Margin* left: 35, Top: 35, Right: 35, Bottom: 61. Set the *Rect/ Min Size* x: 192, y: 128. Save the scene as 'Bars.tscn' in the 'Interface/Bars' folder.
 ---
 __ScoreBar.tscn__
-
 9. Make a new *inherited scene*, select 'Bars.tscn' as the *base scene*. Rename the *NinePatchRect* node to 'ScoreBar'. There is no other immediate changes, just save the scene as 'ScoreBar.tscn'.
 ---
 __GoalBar.tscn__
-
 10. Make a new *inherited scene*, select 'Bars.tscn' as the *base scene*. Rename the *NinePatchRect* node to 'GoalBar'. There is no other immediate changes, just save the scene as 'GoalBar.tscn'.
 ---
 __Counter.tscn__
-
 11. Make a new scene. Add a *NinePatchRect* node, name it 'Counter'. Drag & drop 'counter.tres' ('res://Interface/game UI.sprites' folder) in the texture of the node. Set the *Patch Margin* left: 57, Top: 57, Right: 57, Bottom: 90. Set the *Rect/ Min Size* x: 192, y: 192. Save the scene as 'Counter.tscn' in the 'Interface/Counter' folder.
 ---
 __Polygon.tscn__
-
  12. Make a new scene. Add a *NinePatchRect* node, name it 'Polygon'. Drag & drop 'polygon.tres' ('res://Interface/game UI.sprites' folder) in the texture of the node. Set the *Patch Margin* left: 26, Top: 26, Right: 26, Bottom: 35. Set the *Rect/ Min Size* x: 576, y: 96. Save the scene as 'Polygon.tscn' in the 'Interface' folder.
 ---
 __Interface.tscn__
-
 13. Make an instance of the various scenes that form part of the interface, drag & drop 'ScoreBar.tscn', 'GoalBar.tscn', 'Counter.tscn', 'Polygon.tscn'' into the *scene tree*. Set the *anchor* for each node in the layout menu, 'ScoreBar': *Top Left*, 'Counter': *Center Top*, 'GoalBar': *Top right*, 'Polygon': *Center Bottom*
 
 ## Summary
@@ -116,7 +110,6 @@ Used to draw icons and sprites in a user interface. The texture’s placement ca
 
 [__NinePatchRect__](https://docs.godotengine.org/en/stable/classes/class_ninepatchrect.html)<br />
 Scalable texture-based frame that tiles the texture’s centers and sides, but keeps the corners’ original size. Perfect for panels and dialog boxes.
-
 
 ### Terminology
 

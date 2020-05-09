@@ -12,15 +12,13 @@ The top-level folders now include:
 
 - __'src'__ used for the source code of the game. It includes all scenes and GDScript files which are all part of the source. Use PascalCase for folder names in the src folder as they represent game systems or groups of systems. Scenes and script files also use PascalCase as they represent classes. This is also how Godot names them by default.
 
-
 ## Deviations
-__~Piece.gd~ ➨ Tile.gd__
 
+__~Piece.gd~ ➨ Tile.gd__
 1. Create and attach a new script to 'Tile.tscn' ('res://src/tiles/' folder), name it 'Tile.gd' and save the script in the 'res://src/tiles/' folder.
 
 ---
 __Grid.gd__
-
 2. Create and attach a new script to 'Game.tscn' ('ress//src/' folder), name it 'Grid.gd' and save the script in the 'ress://src/' folder.
 
 3. Declare an 2dArray called '~all_pieces~' ➨ 'all_tiles'
@@ -34,6 +32,8 @@ Arrays are used to store lists of various elements, such as numbers or objects. 
 #### More information
 
 - [GDQuest Guidelines](https://www.gdquest.com/docs/guidelines/)
+
+- [GDScript basics](https://docs.godotengine.org/en/latest/getting_started/scripting/gdscript/gdscript_basics.html)
 
 - [Array](https://gdscript.com/arrays)
 
